@@ -12,8 +12,13 @@
 <meta name="apple-mobile-web-app-title" content="BKC2">
 <script>
 const APP = 'https://script.google.com/a/macros/ascendcorp.com/s/AKfycbxBoE2_OrsjV_qEg_dlLdbDmkkdy-IO-3260CC_i-9qE_vJT-aFPLxJ9jzc8244k00t/exec';
-// เปิดจากไอคอนหน้าโฮม หรือเปิดลิงก์ปกติ → ไปที่แอปเลย
-if (navigator.standalone || location.hash !== '#home') location.replace(APP);
+if (navigator.standalone) {
+  // เปิดจากไอคอนหน้าโฮม → ส่งไปเปิดในแอป Safari
+  location.href = 'x-safari-' + APP;
+} else if (location.hash !== '#home') {
+  location.replace(APP);
+}
+</script>
 </script>
 </head>
 <body style="font-family:sans-serif;text-align:center;padding:40px">
