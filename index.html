@@ -12,16 +12,23 @@
 <meta name="apple-mobile-web-app-title" content="BKC2">
 <script>
 const APP = 'https://script.google.com/a/macros/ascendcorp.com/s/AKfycbxBoE2_OrsjV_qEg_dlLdbDmkkdy-IO-3260CC_i-9qE_vJT-aFPLxJ9jzc8244k00t/exec';
-if (navigator.standalone) {
-  // เปิดจากไอคอนหน้าโฮม → ส่งไปเปิดในแอป Safari
-  location.href = 'x-safari-' + APP;
-} else if (location.hash !== '#home') {
-  location.replace(APP);
-}
+if (!navigator.standalone && location.hash !== '#home') location.replace(APP);
 </script>
 </head>
-<body style="font-family:sans-serif;text-align:center;padding:40px">
-<p>กดปุ่ม แชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”</p>
-<p><a href="https://script.google.com/macros/s/ascendcorp.com/s/AKfycbxBoE2_OrsjV_qEg_dlLdbDmkkdy-IO-3260CC_i-9qE_vJT-aFPLxJ9jzc8244k00t/exec">เปิด BKC2 Web App</a></p>
+<body style="font-family:-apple-system,sans-serif;text-align:center;padding:60px 24px">
+<img src="icon-180.png" width="96" height="96" style="border-radius:22px">
+<h2>BKC2 Web App</h2>
+<p id="msg">กดปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”</p>
+<a id="go" href="#" style="display:inline-block;padding:14px 28px;border-radius:999px;background:linear-gradient(135deg,#ff2e7e,#ff8a3d);color:#fff;font-weight:700;text-decoration:none">เปิด BKC2 Web App</a>
+<script>
+const go = document.getElementById('go');
+if (navigator.standalone) {
+  go.href = 'x-safari-' + APP;
+  document.getElementById('msg').textContent = 'แตะปุ่มเพื่อเปิดใน Safari';
+  location.href = go.href;   // ลองเปิดเองก่อน ถ้า iPhone ไม่ยอม ให้แตะปุ่ม
+} else {
+  go.href = APP;
+}
+</script>
 </body>
 </html>
